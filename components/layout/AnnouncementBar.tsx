@@ -19,7 +19,7 @@ export default function AnnouncementBar() {
   }, []);
 
   return (
-    <div className="relative h-9 overflow-hidden bg-wine text-paper">
+    <div className="relative h-9 overflow-hidden bg-ink text-paper">
       <div className="mx-auto flex h-full max-w-[1600px] items-center justify-center px-6">
         {MESSAGES.map((msg, i) => (
           <span

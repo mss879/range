@@ -8,6 +8,9 @@ export default function Hero() {
   const root = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const rootEl = root.current;
+    if (!rootEl) return;
+
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const ctx = gsap.context(() => {
@@ -18,8 +21,8 @@ export default function Hero() {
         return;
       }
 
+      // Entrance
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-
       tl.fromTo(
         ".hero-img",
         { scale: 1.14, autoAlpha: 0 },
@@ -44,6 +47,30 @@ export default function Hero() {
           "-=0.6"
         );
 
+      // Scroll parallax: the video drifts slower than the page while the
+      // content lifts away and fades — both scrubbed to the scroll position.
+      gsap.to(".hero-media", {
+        yPercent: 18,
+        ease: "none",
+        scrollTrigger: {
+          trigger: rootEl,
+          start: "top top",
+          end: "bottom top",
+          scrub: true,
+        },
+      });
+      gsap.to(".hero-content", {
+        yPercent: -14,
+        autoAlpha: 0,
+        ease: "none",
+        scrollTrigger: {
+          trigger: rootEl,
+          start: "top top",
+          end: "75% top",
+          scrub: true,
+        },
+      });
+
       // gentle, infinite scroll-cue bob
       gsap.to(".hero-cue-line", {
         scaleY: 0.4,
@@ -59,58 +86,58 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={root} className="relative h-dvh w-full overflow-hidden bg-ink">
+    <section ref={root} className="hero-root relative h-dvh w-full overflow-hidden bg-ink">
       {/* Background video */}
-      <div data-hero className="absolute inset-0 invisible">
+      <div data-hero className="hero-media absolute inset-0 invisible">
         <video
           src="/Model_wearing_monochrome_outfit_202606282137.mp4"
           autoPlay
           loop
           muted
           playsInline
-          className="hero-img absolute inset-0 h-full w-full object-cover"
+          className="hero-img absolute inset-x-0 top-[-9%] h-[118%] w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/15 to-ink/65" />
+        <div className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/25 to-ink/55" />
       </div>
 
-      {/* Content */}
-      <div className="relative z-10 mx-auto flex h-full max-w-[1600px] flex-col justify-end px-6 pb-24 text-paper md:px-10 md:pb-28">
-        <p data-hero className="hero-eyebrow eyebrow invisible !text-paper/80">
+      {/* Content — centered editorial treatment, per the reference */}
+      <div className="hero-content relative z-10 mx-auto flex h-full max-w-[1200px] flex-col items-center justify-center px-6 text-center text-cloud md:px-10">
+        <p data-hero className="hero-eyebrow eyebrow invisible !text-cloud/85">
           Autumn — Winter MMXXVI
         </p>
 
-        <h1 className="mt-6 max-w-5xl">
+        <h1 className="mt-8">
           <span className="block overflow-hidden">
-            <span className="hero-line display-hero block text-[16vw] leading-[0.9] md:text-[8.5vw]">
+            <span className="hero-line display-hero block text-[13vw] md:text-[7.5vw]">
               Defined by
             </span>
           </span>
           <span className="block overflow-hidden">
-            <span className="hero-line display-hero block text-[16vw] italic leading-[0.9] md:text-[8.5vw]">
-              restraint.
+            <span className="hero-line display-hero block text-[13vw] md:text-[7.5vw]">
+              Restraint
             </span>
           </span>
         </h1>
 
-        <div className="mt-8 flex flex-col items-start gap-8 md:flex-row md:items-end md:justify-between">
-          <p data-hero className="hero-fade invisible max-w-md text-base font-light text-paper/85">
-            A curated edit of timeless pieces — refined tailoring, knitwear and
-            leather goods, made to move through life with you.
-          </p>
-          <Link
-            data-hero
-            href="/collection"
-            className="hero-fade btn btn-ghost invisible border-paper text-paper hover:bg-paper hover:text-ink"
-          >
-            Discover the Collection
-          </Link>
-        </div>
+        <p
+          data-hero
+          className="hero-fade invisible mt-8 max-w-md text-sm font-light tracking-[0.04em] text-cloud/90 md:text-base"
+        >
+          Refined tailoring, knitwear &amp; leather goods for the modern wardrobe
+        </p>
+
+        <Link data-hero href="/collection" className="hero-fade btn btn-white invisible mt-10">
+          Discover the Collection
+        </Link>
       </div>
 
       {/* Scroll cue */}
-      <div data-hero className="hero-fade invisible absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-paper md:flex">
+      <div
+        data-hero
+        className="hero-fade invisible absolute bottom-10 left-1/2 z-10 hidden -translate-x-1/2 flex-col items-center gap-3 text-cloud md:flex"
+      >
         <span className="text-[0.6rem] uppercase tracking-[0.3em]">Scroll</span>
-        <span className="hero-cue-line block h-12 w-px bg-paper/60" />
+        <span className="hero-cue-line block h-12 w-px bg-cloud/60" />
       </div>
     </section>
   );

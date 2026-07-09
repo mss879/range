@@ -57,10 +57,10 @@ export default async function CollectionPage({
                 key={cat.value}
                 href={cat.value === "all" ? "/collection" : `/collection?c=${cat.value}`}
                 className={`text-xs uppercase tracking-[0.18em] transition-colors duration-300 ${
-                  isActive ? "text-wine" : "text-stone hover:text-ink"
+                  isActive ? "text-bronze-deep" : "text-stone hover:text-ink"
                 }`}
               >
-                <span className={isActive ? "border-b border-wine pb-1" : ""}>{cat.label}</span>
+                <span className={isActive ? "border-b border-bronze pb-1" : ""}>{cat.label}</span>
               </Link>
             );
           })}

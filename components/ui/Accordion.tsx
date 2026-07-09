@@ -21,7 +21,7 @@ export default function Accordion({
         className="flex w-full items-center justify-between py-7 text-left"
       >
         <span className="font-display text-2xl font-light md:text-3xl">{title}</span>
-        <span className="text-2xl font-light text-wine">{isOpen ? "−" : "+"}</span>
+        <span className="text-2xl font-light text-bronze">{isOpen ? "−" : "+"}</span>
       </button>
       <div
         className={`grid transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${

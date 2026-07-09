@@ -64,7 +64,7 @@ export default function AboutPage() {
           {PILLARS.map((p, i) => (
             <Reveal key={p.title} variant="rise" delay={i * 0.1}>
               <div className="border-t border-line pt-8">
-                <span className="font-display text-2xl text-wine">0{i + 1}</span>
+                <span className="font-display text-2xl text-bronze">0{i + 1}</span>
                 <h2 className="mt-4 font-display text-2xl font-light">{p.title}</h2>
                 <p className="mt-4 text-sm font-light leading-relaxed text-stone">{p.body}</p>
               </div>

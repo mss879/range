@@ -1,24 +1,27 @@
 @import "tailwindcss";
 
 /* ─────────────────────────────────────────────────────────────
-   RANGE — design tokens
-   A warm monochrome system: near-black ink on a cream paper,
-   with muted stone for secondary text and the faintest lines.
+   RANGE — design tokens (see DESIGN.md)
+   Warm editorial system: near-black ink on cream paper, tan
+   feature sections, off-white cards, bronze accents. Extracted
+   from the client's high-end editorial reference.
    ───────────────────────────────────────────────────────────── */
 @theme {
-  --color-paper: #f4f1ea;
-  --color-cloud: #fbfaf7;
-  --color-ink: #14110d;
-  --color-charcoal: #211e19;
-  --color-stone: #8c8578;
-  --color-mist: #b6afa3;
-  --color-line: #ded7cb;
-  --color-line-dark: #353029;
+  --color-paper: #efe8da;
+  --color-cloud: #f8f4ea;
+  --color-sand: #d8cab4;
+  --color-sand-deep: #cbba9e;
+  --color-ink: #211d16;
+  --color-charcoal: #2e2820;
+  --color-stone: #7c7060;
+  --color-mist: #ac9f8a;
+  --color-line: #dbd0bc;
+  --color-line-dark: #3a332a;
 
-  /* Wine / bordeaux — the secondary accent, used sparingly. */
-  --color-wine: #6b1f2b;
-  --color-wine-deep: #4f1620;
-  --color-accent: #6b1f2b;
+  /* Bronze — the accent, used sparingly on marks and icons. */
+  --color-bronze: #8b7357;
+  --color-bronze-deep: #6e5a42;
+  --color-accent: #8b7357;
 
   --font-sans: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-cormorant), ui-serif, Georgia, serif;
@@ -88,9 +91,19 @@ body {
 
 .display-hero {
   font-family: var(--font-display);
-  font-weight: 300;
-  line-height: 0.92;
-  letter-spacing: -0.01em;
+  font-weight: 400;
+  line-height: 0.98;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Centered uppercase serif section heading, per the reference. */
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
 }
 
 /* ── Link underline that draws in ─────────────────────────── */
@@ -147,14 +160,15 @@ body {
   background: var(--color-ink);
   color: var(--color-paper);
 }
-.btn-wine {
-  background: var(--color-wine);
-  color: var(--color-paper);
-  border-color: var(--color-wine);
+/* Light button for use over imagery / tan sections. */
+.btn-white {
+  background: var(--color-cloud);
+  color: var(--color-ink);
+  border-color: var(--color-cloud);
 }
-.btn-wine:hover {
-  background: var(--color-wine-deep);
-  border-color: var(--color-wine-deep);
+.btn-white:hover {
+  background: transparent;
+  color: var(--color-cloud);
 }
 .btn:disabled {
   opacity: 0.4;

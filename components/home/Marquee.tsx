@@ -14,7 +14,7 @@ export default function Marquee() {
         {line.map((item, i) => (
           <span key={i} className="mx-8 inline-flex items-center gap-8 text-xs uppercase tracking-[0.22em] text-stone">
             {item}
-            <span className="text-wine">✦</span>
+            <span className="text-bronze">✦</span>
           </span>
         ))}
       </div>

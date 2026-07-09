@@ -36,7 +36,7 @@ export default function ServiceHighlights() {
                 strokeWidth="1"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="h-8 w-8 text-wine"
+                className="h-8 w-8 text-bronze"
               >
                 {ICONS[item.icon]}
               </svg>
